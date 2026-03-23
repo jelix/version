@@ -28,7 +28,7 @@ class VersionComparatorForTests extends VersionComparator
 
 class versionComparatorTest extends \PHPUnit\Framework\TestCase {
 
-    public function getWildcardRangeList()
+    public static function getWildcardRangeList()
     {
         return array(
                 // wildcard version, range result
@@ -51,7 +51,7 @@ class versionComparatorTest extends \PHPUnit\Framework\TestCase {
     }
 
 
-    public function getCompareVersion() {
+    public static function getCompareVersion() {
         return array(
             // 0 = equals
             // -1 : v1 < v2
@@ -161,8 +161,8 @@ class versionComparatorTest extends \PHPUnit\Framework\TestCase {
         $this->assertEquals($result, VersionComparator::compare($v1,$v2));
     }
 
-    public function getCompareVersionWildcard() {
-        $list = $this->getCompareVersion();
+    public static function getCompareVersionWildcard() {
+        $list = self::getCompareVersion();
         return array_merge($list, array(
             array(0, '1.2.0', '1.2.*'),
             array(0, '1.2.0', '1.*'),
@@ -226,7 +226,7 @@ class versionComparatorTest extends \PHPUnit\Framework\TestCase {
         $this->assertEquals('001z99z.000a00a.0000000000a00a.0000000000a00a', VersionComparator::serializeVersion('1.*'));
     }
 
-    public function getSerialResult()
+    public static function getSerialResult()
     {
         return array(
             array('1.2alpha',        'z001z002z0000000000z0000000000z0000000000-a000a000a0000000000a0000000000a0000000000-z000z000z0000000000z0000000000z0000000000'),
@@ -327,7 +327,7 @@ class versionComparatorTest extends \PHPUnit\Framework\TestCase {
     }
 
 
-    public function getBoundsFromWildcardVersion()
+    public static function getBoundsFromWildcardVersion()
     {
         return array(
             array('1.2.*',   '1.2.0-dev', '1.3.0-dev'),
@@ -349,7 +349,7 @@ class versionComparatorTest extends \PHPUnit\Framework\TestCase {
         $this->assertEquals($boundRight, (string)$b2);
     }
 
-    public function getCompileRange()
+    public static function getCompileRange()
     {
         return array(
             array('1.2.*', '(>=1.2.0-dev) AND (<1.3.0-dev)'),
@@ -369,7 +369,7 @@ class versionComparatorTest extends \PHPUnit\Framework\TestCase {
         $this->assertEquals($serializedResult, (string)$result);
     }
 
-    public function getCompareVersionRange() {
+    public static function getCompareVersionRange() {
         return array(
             array(true,     '1.1',      '=1.1'),
             array(true,     '1.1',      '>1.0'),

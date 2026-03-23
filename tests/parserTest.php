@@ -11,7 +11,7 @@ use Jelix\Version\Parser as Parser;
 
 class parserTest extends \PHPUnit\Framework\TestCase {
 
-    public function getVersions() {
+    public static function getVersions() {
         return array(
             array('1.2',                    1, 2, 0, array(),   array(),                        '', '1.2.0',        '1.3.0',      ''),
             array('1.2.3',                  1, 2, 3, array(),   array(),                        '', '1.2.3',        '1.2.4',    ''),
@@ -82,7 +82,7 @@ class parserTest extends \PHPUnit\Framework\TestCase {
         }
     }
 
-    public function getWildcardVersions() {
+    public static function getWildcardVersions() {
         return array (
             array('1.2',                    1, 2, 0, array(),   array(),                        '', '1.2.0',        '1.3.0',      ''),
             array('1.2.3',                  1, 2, 3, array(),   array(),                        '', '1.2.3',        '1.2.4',    ''),
@@ -151,7 +151,7 @@ class parserTest extends \PHPUnit\Framework\TestCase {
         }
     }
 
-    public function getNextVersions() {
+    public static function getNextVersions() {
         return array(
             array('1',          '2.0.0', '1.1.0', '1.0.1', '2.0.0', '1.1.0', '1.0.1', '1.0', '1.0.1-dev' ),
             array('1.2',        '2.0.0', '1.3.0', '1.2.1', '2.0.0', '1.3.0', '1.2.1', '1.2', '1.2.1-dev' ),
@@ -182,7 +182,7 @@ class parserTest extends \PHPUnit\Framework\TestCase {
     }
 
 
-    public function getSecondaryVersions() {
+    public static function getSecondaryVersions() {
         return array(
             array('1',          '' ),
             array('1.2:3.4',    '3.4.0' ),
