@@ -6,7 +6,6 @@ Changelog
 
 Fix compatibility with PHP 8.4 and 8.5
 
-
 2.0.1
 -----
 
