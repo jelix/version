@@ -1,9 +1,9 @@
 <?php
 /**
 * @author      Laurent Jouanneau
-* @copyright   2016-2020 Laurent Jouanneau
+* @copyright   2016-2026 Laurent Jouanneau
 *
-* @link        http://www.jelix.org
+* @link        https://www.jelix.org
 * @licence     MIT
 */
 
@@ -283,7 +283,11 @@ class Version
             $v = array_slice($v, 0, $last);
             $last --;
         }
-        $v[$last]++;
+
+        if (is_numeric($v[$last])) {
+            $v[$last]++;
+        }
+
         return new Version($v);
     }
 
