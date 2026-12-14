@@ -496,7 +496,8 @@ class versionComparatorTest extends \PHPUnit\Framework\TestCase {
         else {
             $this->assertFalse(VersionComparator::compareVersionRange($version, $constraints));
         }
-
     }
+
+
 }
 

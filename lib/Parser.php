@@ -1,7 +1,7 @@
 <?php
 /**
 * @author      Laurent Jouanneau
-* @copyright   2016-2018 Laurent Jouanneau
+* @copyright   2016-2026 Laurent Jouanneau
 *
 * @link        http://www.jelix.org
 * @licence     MIT
@@ -30,6 +30,9 @@ class Parser
             // for backward compatibility
             return clone $version;
         }
+
+        $version = ltrim($version, 'v');
+
         $options = array_merge(array(
             'removeWildcard' => false
         ), $options);
@@ -87,7 +90,7 @@ class Parser
                                         );
                     $vers = array_slice($vers, 0, $k + 1);
                     break;
-                } elseif ($number == '*') {
+                } elseif ($number == '*' || $number == 'x') {
                     $versionHasWildcard = true;
                     $vers = array_slice($vers, 0, $k);
                     if (!$options['removeWildcard']) {
@@ -123,7 +126,7 @@ class Parser
         }
 
         if (count($allVersions) > 1 && $allVersions[1] != '') {
-            if ($allVersions[2] == '*') {
+            if ($allVersions[2] == '*' || $allVersions[2] == 'x') {
 
                 if ($options['removeWildcard']) {
                     $secondaryVersion = null;

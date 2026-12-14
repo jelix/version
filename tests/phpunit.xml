@@ -4,6 +4,7 @@
     <testsuite name="Version tools">
       <file>parserTest.php</file>
       <file>versionComparatorTest.php</file>
+      <file>semverComparatorTest.php</file>
     </testsuite>
   </testsuites>
 </phpunit>

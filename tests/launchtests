@@ -41,5 +41,8 @@ case $COMMAND in
     run)
         docker $EXEC_ARG exec_userphp php /app/tests/$@
     ;;
-
+    *)
+        echo "wrong command"
+        exit 2
+        ;;
 esac

@@ -51,6 +51,7 @@ class parserTest extends \PHPUnit\Framework\TestCase {
             array('1.7.0-rc.1',               1, 7, 0, array(),   array('rc', '1'),               '', '1.7.0-rc.1',     '1.7.0',    ''),
             array('3.2*',                     3, 2, 0, array(),   array(),                        '', '3.2.0',          '3.3.0',    ''),
             array('3.4.3-pre.4356',           3, 4, 3, array(),   array('pre', '4356'),           '', '3.4.3-pre.4356',     '3.4.3',    ''),
+            array('v1.2.3',                   1, 2, 3, array(),   array(),                        '', '1.2.3',        '1.2.4',    ''),
 
         );
     }

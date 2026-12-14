@@ -367,6 +367,9 @@ class VersionComparator
      */
     protected static function compileRange($range)
     {
+        // remove spaces after comparator operators.
+        $range = preg_replace("/([!>=<~^]+)\\s+/", '${1}', $range);
+
         $or = preg_split('/\s*\|\|\s*/', $range, 2);
         if (count($or) > 1) {
             $left = self::compileRange($or[0]);
@@ -395,6 +398,7 @@ class VersionComparator
 
             return new VersionRangeBinaryOperator(VersionRangeBinaryOperator::OP_AND, $left, $right);
         }
+
         $between = preg_split("/\\s+\\-\\s+/", $range, 2);
         if (count($between) > 1) {
             // 1.0 - 2.0 is equivalent to >=1.0.0 <2.1
@@ -414,8 +418,9 @@ class VersionComparator
 
             return new VersionRangeBinaryOperator(VersionRangeBinaryOperator::OP_AND, $left, $right);
         }
+
         $val = trim($range);
-        if (preg_match("/^([\\!>=<~^]+)(.*)$/", $val, $m)) {
+        if (preg_match("/^([!>=<~^]+)\\s*(.*)$/", $val, $m)) {
             $v1 = Parser::parse($m[2]);
             switch ($m[1]) {
                 case '=':
