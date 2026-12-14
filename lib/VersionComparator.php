@@ -458,6 +458,8 @@ class VersionComparator
                     // ^0.3    as >=0.3.0 <0.4.0
                     // ^0.3.2  as >=0.3.2 <0.4.0
                     $v2 = Parser::parse($v1->getNextMajorVersion().'-dev');
+                    $v1 = Parser::parse($v1->toString().'-dev');
+
                     $left = new VersionRangeUnaryOperator(VersionRangeUnaryOperator::OP_GTE, $v1);
                     $right = new VersionRangeUnaryOperator(VersionRangeUnaryOperator::OP_LT, $v2);
 

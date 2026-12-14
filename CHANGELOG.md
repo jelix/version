@@ -10,7 +10,7 @@ Fix compatibility with SemVer
 * version starting with a `v` should be parsed without errors
 * version containing `x` as version component should be accepting (alias of `*`)
 * spaces between comparators and version number, should be supported (ex: `>=  1.0.0`)
-
+* `^1.2.3` should match unstable versions like `1.2.3-beta` 
 
 
 2.0.2
