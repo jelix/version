@@ -1,17 +1,18 @@
 Changelog
 =========
 
-
 2.0.3
 -----
 
-Fix compatibility with SemVer:
+Fix compatibility with Composer semver implementation:
 
 * version starting with a `v` should be parsed without errors
 * version containing `x` as version component should be accepting (alias of `*`)
 * spaces between comparators and version number, should be supported (ex: `>=  1.0.0`)
 * `^1.2.3` should match unstable versions like `1.2.3-beta` 
 * `<1.2.3` should not match unstable version of `1.2.3`
+
+Compatibility with PHP 8.6 is OK.
 
 2.0.2
 -----
