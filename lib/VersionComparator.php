@@ -420,14 +420,18 @@ class VersionComparator
         }
 
         $val = trim($range);
-        if (preg_match("/^([!>=<~^]+)\\s*(.*)$/", $val, $m)) {
+        if (preg_match("/^([!>=<~^]+)(.*)$/", $val, $m)) {
             $v1 = Parser::parse($m[2]);
             switch ($m[1]) {
                 case '=':
                     $op = VersionRangeUnaryOperator::OP_EQ;
                     break;
                 case '<':
+                    // '<1.2.3 is equivalent to <1.2.3-dev
                     $op = VersionRangeUnaryOperator::OP_LT;
+                    if (!$v1->getStabilityVersion()) {
+                        $v1 = new Version($v1->getVersionArray(), ['dev']);
+                    }
                     break;
                 case '>':
                     $op = VersionRangeUnaryOperator::OP_GT;

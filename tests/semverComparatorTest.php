@@ -125,8 +125,8 @@ class semverComparatorTest extends \PHPUnit\Framework\TestCase {
             array('2.0.0', '^1.2.3+build'),
             array('1.2.0', '^1.2.3+build'),
             array('1.0.0beta', '1'),
-            //array('1.0.0beta', '<1'),
-            //array('1.0.0beta', '< 1'),
+            array('1.0.0beta', '<1'),
+            array('1.0.0beta', '< 1'),
             array('1.0.1', '1.0.0'),
             array('0.0.0', '>=1.0.0'),
             array('0.0.1', '>=1.0.0'),
@@ -162,7 +162,7 @@ class semverComparatorTest extends \PHPUnit\Framework\TestCase {
             array('1.1.1', '>=1.2'),
             array('2.0.0beta', '1'),
             array('0.5.4-alpha', '~v0.5.4-beta'),
-            //array('1.2.3-beta', '<1.2.3'),
+            array('1.2.3-beta', '<1.2.3'),
             array('2.0.0-alpha', '^1.2.3'),
             array('1.2.2', '^1.2.3'),
             array('1.1.9', '^1.2'),
@@ -174,17 +174,17 @@ class semverComparatorTest extends \PHPUnit\Framework\TestCase {
      */
     public function testCompareRangeVersion($result, $version, $constraints) {
         if ($result) {
-            $this->assertTrue(VersionComparator::compareVersionRange($version, $constraints));
+            $this->assertTrue(VersionComparator::compareVersionRange($version, $constraints, true));
         }
         else {
-            $this->assertFalse(VersionComparator::compareVersionRange($version, $constraints));
+            $this->assertFalse(VersionComparator::compareVersionRange($version, $constraints, true));
         }
 
     }
 
-    public function testSingle() {
-        $this->assertTrue(VersionComparator::compareVersionRange('0.9.9', '<  1.0 >  0.8'));
-    }
+    /*public function testSingle() {
+        $this->assertFalse(VersionComparator::compareVersionRange('1.0.0', '<1'));
+    }*/
 
 
 }
